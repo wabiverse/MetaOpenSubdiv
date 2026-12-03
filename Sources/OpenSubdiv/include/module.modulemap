@@ -1,0 +1,4 @@
+module OpenSubdiv {
+  umbrella header "OpenSubdiv.h"
+  export *
+}

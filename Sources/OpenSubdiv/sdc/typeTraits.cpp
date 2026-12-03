@@ -21,11 +21,11 @@
 //   KIND, either express or implied. See the Apache License for the specific
 //   language governing permissions and limitations under the Apache License.
 //
-#include "OpenSubdiv/OSDCoreTypes.h"
+#include <opensubdiv/sdc/types.h>
 
-#include "OpenSubdiv/OSDCoreBilinearScheme.h"
-#include "OpenSubdiv/OSDCoreCatmarkScheme.h"
-#include "OpenSubdiv/OSDCoreLoopScheme.h"
+#include <opensubdiv/sdc/bilinearScheme.h>
+#include <opensubdiv/sdc/catmarkScheme.h>
+#include <opensubdiv/sdc/loopScheme.h>
 
 namespace OpenSubdiv {
 namespace OPENSUBDIV_VERSION {
@@ -33,57 +33,63 @@ namespace OPENSUBDIV_VERSION {
 namespace Sdc {
 
 struct TraitsEntry {
-  char const *_name;
+    char const * _name;
 
-  Split _splitType;
-  int _regularFaceSize;
-  int _regularVertexValence;
-  int _localNeighborhood;
+    Split _splitType;
+    int   _regularFaceSize;
+    int   _regularVertexValence;
+    int   _localNeighborhood;
 };
 
 static const TraitsEntry staticTraitsTable[3] = {
-    {"bilinear", Scheme<SCHEME_BILINEAR>::GetTopologicalSplitType(),
-     Scheme<SCHEME_BILINEAR>::GetRegularFaceSize(),
-     Scheme<SCHEME_BILINEAR>::GetRegularVertexValence(),
-     Scheme<SCHEME_BILINEAR>::GetLocalNeighborhoodSize()},
-    {"catmark", Scheme<SCHEME_CATMARK>::GetTopologicalSplitType(),
-     Scheme<SCHEME_CATMARK>::GetRegularFaceSize(),
-     Scheme<SCHEME_CATMARK>::GetRegularVertexValence(),
-     Scheme<SCHEME_CATMARK>::GetLocalNeighborhoodSize()},
-    {"loop", Scheme<SCHEME_LOOP>::GetTopologicalSplitType(),
-     Scheme<SCHEME_LOOP>::GetRegularFaceSize(),
-     Scheme<SCHEME_LOOP>::GetRegularVertexValence(),
-     Scheme<SCHEME_LOOP>::GetLocalNeighborhoodSize()}};
+    { "bilinear", Scheme<SCHEME_BILINEAR>::GetTopologicalSplitType(),
+                  Scheme<SCHEME_BILINEAR>::GetRegularFaceSize(),
+                  Scheme<SCHEME_BILINEAR>::GetRegularVertexValence(),
+                  Scheme<SCHEME_BILINEAR>::GetLocalNeighborhoodSize() },
+    { "catmark",  Scheme<SCHEME_CATMARK>::GetTopologicalSplitType(),
+                  Scheme<SCHEME_CATMARK>::GetRegularFaceSize(),
+                  Scheme<SCHEME_CATMARK>::GetRegularVertexValence(),
+                  Scheme<SCHEME_CATMARK>::GetLocalNeighborhoodSize() },
+    { "loop",     Scheme<SCHEME_LOOP>::GetTopologicalSplitType(),
+                  Scheme<SCHEME_LOOP>::GetRegularFaceSize(),
+                  Scheme<SCHEME_LOOP>::GetRegularVertexValence(),
+                  Scheme<SCHEME_LOOP>::GetLocalNeighborhoodSize() }
+};
 
 //
 //  Static methods for SchemeTypeTraits:
 //
-char const *SchemeTypeTraits::GetName(SchemeType schemeType) {
+char const*
+SchemeTypeTraits::GetName(SchemeType schemeType) {
 
-  return staticTraitsTable[schemeType]._name;
+    return staticTraitsTable[schemeType]._name;
 }
 
-Split SchemeTypeTraits::GetTopologicalSplitType(SchemeType schemeType) {
+Split
+SchemeTypeTraits::GetTopologicalSplitType(SchemeType schemeType) {
 
-  return staticTraitsTable[schemeType]._splitType;
+    return staticTraitsTable[schemeType]._splitType;
 }
 
-int SchemeTypeTraits::GetRegularFaceSize(SchemeType schemeType) {
+int
+SchemeTypeTraits::GetRegularFaceSize(SchemeType schemeType) {
 
-  return staticTraitsTable[schemeType]._regularFaceSize;
+    return staticTraitsTable[schemeType]._regularFaceSize;
 }
 
-int SchemeTypeTraits::GetRegularVertexValence(SchemeType schemeType) {
+int
+SchemeTypeTraits::GetRegularVertexValence(SchemeType schemeType) {
 
-  return staticTraitsTable[schemeType]._regularVertexValence;
+    return staticTraitsTable[schemeType]._regularVertexValence;
 }
 
-int SchemeTypeTraits::GetLocalNeighborhoodSize(SchemeType schemeType) {
+int
+SchemeTypeTraits::GetLocalNeighborhoodSize(SchemeType schemeType) {
 
-  return staticTraitsTable[schemeType]._localNeighborhood;
+    return staticTraitsTable[schemeType]._localNeighborhood;
 }
 
-} // namespace Sdc
+} // end namespace sdc
 
 } // end namespace OPENSUBDIV_VERSION
 } // end namespace OpenSubdiv

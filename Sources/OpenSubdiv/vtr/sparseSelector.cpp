@@ -21,11 +21,12 @@
 //   KIND, either express or implied. See the Apache License for the specific
 //   language governing permissions and limitations under the Apache License.
 //
-#include "OpenSubdiv/OSDVectorLevel.h"
-#include "OpenSubdiv/OSDVectorRefinement.h"
-#include "OpenSubdiv/OSDVectorSparseSelector.h"
+#include <opensubdiv/vtr/sparseSelector.h>
+#include <opensubdiv/vtr/level.h>
+#include <opensubdiv/vtr/refinement.h>
 
 #include <cassert>
+
 
 namespace OpenSubdiv {
 namespace OPENSUBDIV_VERSION {
@@ -35,60 +36,62 @@ namespace internal {
 
 //
 //  Component selection methods:
-//      Marking of selection is retained in the SparseTags of the Refinement.
-//      The
-//  selection simply marks the parent components -- not any child components
-//  that may be derived from them.  That is done later when we need to
-//  additionally identify all of the "neighboring" child components that must
-//  exist at the next subdivision level in order to fully define supported
-//  further refinement of selected components.
+//      Marking of selection is retained in the SparseTags of the Refinement.  The
+//  selection simply marks the parent components -- not any child components that may
+//  be derived from them.  That is done later when we need to additionally identify
+//  all of the "neighboring" child components that must exist at the next subdivision
+//  level in order to fully define supported further refinement of selected components.
 //
-inline void SparseSelector::initializeSelection() {
+inline void
+SparseSelector::initializeSelection() {
 
-  if (!_selected) {
-    _refine->initializeSparseSelectionTags();
-    _selected = true;
-  }
-}
-
-void SparseSelector::selectVertex(Index parentVertex) {
-
-  initializeSelection();
-
-  //  Don't bother to test-and-set here, just set
-  markVertexSelected(parentVertex);
-}
-
-void SparseSelector::selectEdge(Index parentEdge) {
-
-  initializeSelection();
-
-  if (!wasEdgeSelected(parentEdge)) {
-    markEdgeSelected(parentEdge);
-
-    //  Mark the two end vertices:
-    ConstIndexArray eVerts = _refine->parent().getEdgeVertices(parentEdge);
-    markVertexSelected(eVerts[0]);
-    markVertexSelected(eVerts[1]);
-  }
-}
-
-void SparseSelector::selectFace(Index parentFace) {
-
-  initializeSelection();
-
-  if (!wasFaceSelected(parentFace)) {
-    markFaceSelected(parentFace);
-
-    //  Mark the face's incident verts and edges as selected:
-    ConstIndexArray fEdges = _refine->parent().getFaceEdges(parentFace),
-                    fVerts = _refine->parent().getFaceVertices(parentFace);
-
-    for (int i = 0; i < fVerts.size(); ++i) {
-      markEdgeSelected(fEdges[i]);
-      markVertexSelected(fVerts[i]);
+    if (!_selected) {
+        _refine->initializeSparseSelectionTags();
+        _selected = true;
     }
-  }
+}
+
+void
+SparseSelector::selectVertex(Index parentVertex) {
+
+    initializeSelection();
+
+    //  Don't bother to test-and-set here, just set
+    markVertexSelected(parentVertex);
+}
+
+void
+SparseSelector::selectEdge(Index parentEdge) {
+
+    initializeSelection();
+
+    if (!wasEdgeSelected(parentEdge)) {
+        markEdgeSelected(parentEdge);
+
+        //  Mark the two end vertices:
+        ConstIndexArray eVerts = _refine->parent().getEdgeVertices(parentEdge);
+        markVertexSelected(eVerts[0]);
+        markVertexSelected(eVerts[1]);
+    }
+}
+
+void
+SparseSelector::selectFace(Index parentFace) {
+
+    initializeSelection();
+
+    if (!wasFaceSelected(parentFace)) {
+        markFaceSelected(parentFace);
+
+        //  Mark the face's incident verts and edges as selected:
+        ConstIndexArray fEdges = _refine->parent().getFaceEdges(parentFace),
+                        fVerts = _refine->parent().getFaceVertices(parentFace);
+
+        for (int i = 0; i < fVerts.size(); ++i) {
+            markEdgeSelected(fEdges[i]);
+            markVertexSelected(fVerts[i]);
+        }
+    }
 }
 
 } // end namespace internal

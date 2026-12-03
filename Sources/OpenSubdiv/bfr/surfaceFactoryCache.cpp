@@ -22,8 +22,8 @@
 //   language governing permissions and limitations under the Apache License.
 //
 
-#include "OpenSubdiv/OSDBasePatchTree.h"
-#include "OpenSubdiv/OSDBaseSurfaceFactoryCache.h"
+#include <opensubdiv/bfr/surfaceFactoryCache.h>
+#include <opensubdiv/bfr/patchTree.h>
 
 namespace OpenSubdiv {
 namespace OPENSUBDIV_VERSION {
@@ -33,42 +33,44 @@ namespace Bfr {
 //
 //  Trivial constructor and destructor:
 //
-SurfaceFactoryCache::SurfaceFactoryCache() : _map() {}
+SurfaceFactoryCache::SurfaceFactoryCache() : _map() {
+}
 
 SurfaceFactoryCache::~SurfaceFactoryCache() {
-  //  Potentially monitor usage on destruction
+    //  Potentially monitor usage on destruction
 }
+
 
 //
 //  Internal methods to find and add map entries:
 //
 SurfaceFactoryCache::DataType
-SurfaceFactoryCache::find(KeyType const &key) const {
+SurfaceFactoryCache::find(KeyType const & key) const {
 
-  MapType::const_iterator itFound = _map.find(key);
-  return (itFound != _map.end()) ? itFound->second : DataType(0);
+    MapType::const_iterator itFound = _map.find(key);
+    return (itFound != _map.end()) ? itFound->second : DataType(0);
 }
 
-SurfaceFactoryCache::DataType SurfaceFactoryCache::add(KeyType const &key,
-                                                       DataType const &data) {
+SurfaceFactoryCache::DataType
+SurfaceFactoryCache::add(KeyType const & key, DataType const & data) {
 
-  MapType::const_iterator itFound = _map.find(key);
-  return (itFound != _map.end()) ? itFound->second : (_map[key] = data);
+    MapType::const_iterator itFound = _map.find(key);
+    return (itFound != _map.end()) ? itFound->second : (_map[key] = data);
 }
 
 //
 //  Virtual method defaults -- intended to be overridden for thread-safety:
 //
 SurfaceFactoryCache::DataType
-SurfaceFactoryCache::Find(KeyType const &key) const {
+SurfaceFactoryCache::Find(KeyType const & key) const {
 
-  return find(key);
+    return find(key);
 }
 
-SurfaceFactoryCache::DataType SurfaceFactoryCache::Add(KeyType const &key,
-                                                       DataType const &data) {
+SurfaceFactoryCache::DataType
+SurfaceFactoryCache::Add(KeyType const & key, DataType const & data) {
 
-  return add(key, data);
+    return add(key, data);
 }
 
 } // end namespace Bfr

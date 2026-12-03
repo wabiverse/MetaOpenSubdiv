@@ -136,7 +136,7 @@
 ///
 /// The boolean variables described here are defined in an internal namespace.
 ///
-#define OSD_USES_INTERNAL_GLAPILOADER
+
 #if defined(OSD_USES_INTERNAL_GLAPILOADER)
     // -- GLAPILOADER
     #include "glApi.h"
