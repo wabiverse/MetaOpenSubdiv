@@ -71,7 +71,7 @@ let package = Package(
     ),
   ],
   dependencies: [
-    .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.2"),
+    .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.3"),
   ],
   targets: [
     .target(
