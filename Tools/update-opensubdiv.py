@@ -41,6 +41,7 @@ GUARDS = [
   (r"^osd/(cl|opencl)", "WITH_OPENCL"),
   (r"^osd/cuda", "__CUDA__"),
   (r"^osd/(d3d11|cpuD3D11|cudaD3D11|clD3D11)", "WITH_DIRECTX"),
+  (r"^osd/omp", "OPENSUBDIV_HAS_OPENMP"),
   (r"^osd/mtl", "defined(__APPLE__)"),
   (r"^osd/(gl(?!sl)|cpuGL|opengl)", "!defined(__APPLE__) && !defined(__ANDROID__)"),
 ]

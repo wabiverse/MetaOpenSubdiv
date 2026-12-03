@@ -54,8 +54,6 @@
 #include <opensubdiv/osd/hlslPatchShaderSource.h>
 #include <opensubdiv/osd/mesh.h>
 #include <opensubdiv/osd/nonCopyable.h>
-#include <opensubdiv/osd/ompEvaluator.h>
-#include <opensubdiv/osd/ompKernel.h>
 #include <opensubdiv/osd/patchBasis.h>
 #include <opensubdiv/osd/patchBasisTypes.h>
 #include <opensubdiv/osd/tbbEvaluator.h>
@@ -89,6 +87,10 @@
 #include <opensubdiv/osd/glVertexBuffer.h>
 #include <opensubdiv/osd/glXFBEvaluator.h>
 #include <opensubdiv/osd/opengl.h>
+#endif
+#ifdef OPENSUBDIV_HAS_OPENMP
+#include <opensubdiv/osd/ompEvaluator.h>
+#include <opensubdiv/osd/ompKernel.h>
 #endif
 #ifdef WITH_DIRECTX
 #include <opensubdiv/osd/cpuD3D11VertexBuffer.h>

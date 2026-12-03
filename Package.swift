@@ -11,6 +11,7 @@ import PackageDescription
 #endif
 
 // opensubdiv's cuda, opencl and directx backends need sdks this package does not ship
+// vanilla usd builds it without openmp too, tbb does that work
 var osdExclude = [
   "osd/clD3D11VertexBuffer.cpp",
   "osd/clEvaluator.cpp",
@@ -27,6 +28,8 @@ var osdExclude = [
   "osd/d3d11LegacyGregoryPatchTable.cpp",
   "osd/d3d11PatchTable.cpp",
   "osd/d3d11VertexBuffer.cpp",
+  "osd/ompEvaluator.cpp",
+  "osd/ompKernel.cpp",
   "LICENSE.txt",
   "NOTICE.txt",
   "README.md",
@@ -62,8 +65,7 @@ let package = Package(
   ],
   dependencies: [
     .package(url: "https://github.com/wabiverse/MetaTBB.git", from: "1.1.0"),
-    .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.0"),
-    .package(url: "https://github.com/wabiverse/MetaOpenMP.git", from: "1.0.0"),
+    .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.1"),
   ],
   targets: [
     .target(
@@ -71,7 +73,6 @@ let package = Package(
       dependencies: [
         .product(name: "MetaTBB", package: "MetaTBB"),
         .product(name: tbbLibrary, package: "MetaOneTBB"),
-        .product(name: "OpenMP", package: "MetaOpenMP"),
       ],
       exclude: osdExclude,
       publicHeadersPath: "include",
