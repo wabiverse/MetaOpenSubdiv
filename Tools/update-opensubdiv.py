@@ -42,8 +42,24 @@ GUARDS = [
   (r"^osd/cuda", "__CUDA__"),
   (r"^osd/(d3d11|cpuD3D11|cudaD3D11|clD3D11)", "WITH_DIRECTX"),
   (r"^osd/mtl", "defined(__APPLE__)"),
-  (r"^osd/(gl(?!sl)|cpuGL|opengl)", "!defined(__APPLE__)"),
+  (r"^osd/(gl(?!sl)|cpuGL|opengl)", "!defined(__APPLE__) && !defined(__ANDROID__)"),
 ]
+
+# a mac also builds this package for android, so the manifest cannot exclude these and each guards itself
+METAL = "// metal is only on apple platforms, a mac also builds this package for android\n#ifdef __APPLE__\n"
+OPENGL = ("// desktop opengl only, apple platforms use metal and android has opengl es\n"
+          "#if !defined(__APPLE__) && !defined(__ANDROID__)\n")
+
+
+def guard(path, text):
+  """compiles a whole source to nothing on platforms without its graphics api"""
+  if re.match(r"osd/mtl.*\.mm$", path):
+    opening = METAL
+  elif re.match(r"(osd/(gl(?!sl)|cpuGL).*|glLoader/.*)\.cpp$", path):
+    opening = OPENGL
+  else:
+    return text
+  return opening + "\n" + text.rstrip("\n") + "\n\n#endif\n"
 
 
 def stringify(line):
@@ -143,6 +159,12 @@ def main():
     destination = os.path.join(INCLUDE, "opensubdiv", path)
     os.makedirs(os.path.dirname(destination), exist_ok=True)
     shutil.copy2(os.path.join(source, path), destination)
+  # cmake defines ANDROID, compilers define __ANDROID__
+  opengl = os.path.join(INCLUDE, "opensubdiv", "osd", "opengl.h")
+  with open(opengl) as f:
+    text = f.read()
+  with open(opengl, "w") as f:
+    f.write(text.replace("#elif defined(ANDROID)\n", "#elif defined(ANDROID) || defined(__ANDROID__)\n"))
   with open(table, "w") as f:
     f.writelines(f"{flat_name(path, existing)} opensubdiv/{path}\n" for path in headers)
 
@@ -154,7 +176,7 @@ def main():
     destination = os.path.join(TARGET, path)
     os.makedirs(os.path.dirname(destination), exist_ok=True)
     with open(destination, "w") as f:
-      f.write(text)
+      f.write(guard(path, text))
 
   for path in kernels:
     generated = re.sub(r"\.[^.]+$", ".gen.h", path)
@@ -164,6 +186,12 @@ def main():
   # the opengl loader opensubdiv carries for itself, found through a header search path
   shutil.copytree(os.path.join(upstream, "glLoader"), os.path.join(TARGET, "glLoader"),
                   ignore=shutil.ignore_patterns("CMakeLists.txt"))
+  for name in ("glApi.cpp", "glLoader.cpp"):
+    path = os.path.join(TARGET, "glLoader", name)
+    with open(path) as f:
+      text = f.read()
+    with open(path, "w") as f:
+      f.write(guard(f"glLoader/{name}", text))
 
   with open(os.path.join(INCLUDE, "OpenSubdiv.h"), "w") as f:
     f.write(umbrella(headers))

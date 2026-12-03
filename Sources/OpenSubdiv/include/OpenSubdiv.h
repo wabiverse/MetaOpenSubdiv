@@ -80,7 +80,7 @@
 #include <opensubdiv/vtr/stackBuffer.h>
 #include <opensubdiv/vtr/triRefinement.h>
 #include <opensubdiv/vtr/types.h>
-#if !defined(__APPLE__)
+#if !defined(__APPLE__) && !defined(__ANDROID__)
 #include <opensubdiv/osd/cpuGLVertexBuffer.h>
 #include <opensubdiv/osd/glComputeEvaluator.h>
 #include <opensubdiv/osd/glLegacyGregoryPatchTable.h>

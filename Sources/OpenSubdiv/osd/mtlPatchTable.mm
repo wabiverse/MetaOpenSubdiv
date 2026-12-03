@@ -1,3 +1,6 @@
+// metal is only on apple platforms, a mac also builds this package for android
+#ifdef __APPLE__
+
 //
 //   Copyright 2013 Pixar
 //
@@ -140,3 +143,5 @@ bool MTLPatchTable::allocate(Far::PatchTable const *farPatchTable, MTLContext* c
 } //end namespace Osd
 } //end namespace OPENSUBDIV_VERSION
 } //end namespace OpenSubdiv
+
+#endif

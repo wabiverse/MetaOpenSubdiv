@@ -1,3 +1,6 @@
+// desktop opengl only, apple platforms use metal and android has opengl es
+#if !defined(__APPLE__) && !defined(__ANDROID__)
+
 //
 //   Copyright 2020 Pixar
 //
@@ -77,3 +80,5 @@ libraryInitializeGL()
 }  // namespace GLLoader
 }  // namespace internal
 }  // namespace OpenSubdiv
+
+#endif

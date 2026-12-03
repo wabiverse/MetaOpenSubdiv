@@ -1,3 +1,6 @@
+// metal is only on apple platforms, a mac also builds this package for android
+#ifdef __APPLE__
+
 //
 //   Copyright 2013 Pixar
 //
@@ -243,3 +246,5 @@ MTLPatchShaderSource::GetDomainShaderSource(Far::PatchDescriptor::Type type,
 
 }  // end namespace OPENSUBDIV_VERSION
 }  // end namespace OpenSubdiv
+
+#endif

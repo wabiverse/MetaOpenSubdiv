@@ -31,18 +31,9 @@ var osdExclude = [
   "NOTICE.txt",
   "README.md",
 ]
-#if os(macOS) || os(visionOS) || os(iOS) || os(tvOS) || os(watchOS)
-  // vanilla builds opensubdiv without opengl on every apple platform, metal does that work there
-  osdExclude += [
-    "osd/cpuGLVertexBuffer.cpp",
-    "osd/glComputeEvaluator.cpp",
-    "osd/glLegacyGregoryPatchTable.cpp",
-    "osd/glPatchTable.cpp",
-    "osd/glVertexBuffer.cpp",
-    "osd/glXFBEvaluator.cpp",
-    "glLoader",
-  ]
-#else
+// vanilla builds opensubdiv without opengl on every apple platform, metal does that work there
+// those sources are guarded instead of excluded, this manifest only knows the machine building it
+#if !os(macOS)
   osdExclude += [
     "osd/mtlComputeEvaluator.mm",
     "osd/mtlLegacyGregoryPatchTable.mm",
@@ -87,8 +78,8 @@ let package = Package(
       cxxSettings: [
         .headerSearchPath("glLoader"),
         // what upstream's cmake defines for the backends this package builds
-        .define("OSD_USES_INTERNAL_GLAPILOADER", .when(platforms: [.linux, .windows, .android])),
-        .define("OPENSUBDIV_HAS_OPENGL", .when(platforms: [.linux, .windows, .android])),
+        .define("OSD_USES_INTERNAL_GLAPILOADER", .when(platforms: [.linux, .windows])),
+        .define("OPENSUBDIV_HAS_OPENGL", .when(platforms: [.linux, .windows])),
         .define("OPENSUBDIV_HAS_TBB"),
         .define("OPENSUBDIV_HAS_METAL", .when(platforms: [.macOS, .iOS, .visionOS, .tvOS, .watchOS])),
         .define("_USE_MATH_DEFINES", .when(platforms: [.windows])),

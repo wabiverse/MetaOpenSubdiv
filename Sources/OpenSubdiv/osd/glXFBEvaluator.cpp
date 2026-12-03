@@ -1,3 +1,6 @@
+// desktop opengl only, apple platforms use metal and android has opengl es
+#if !defined(__APPLE__) && !defined(__ANDROID__)
+
 //
 //   Copyright 2015 Pixar
 //
@@ -962,3 +965,5 @@ GLXFBEvaluator::_PatchKernel::Compile(BufferDescriptor const &srcDesc,
 
 }  // end namespace OPENSUBDIV_VERSION
 }  // end namespace OpenSubdiv
+
+#endif

@@ -1,3 +1,6 @@
+// metal is only on apple platforms, a mac also builds this package for android
+#ifdef __APPLE__
+
 //
 //   Copyright 2013 Pixar
 //
@@ -610,3 +613,5 @@ MTLComputeEvaluator::EvalPatches(
 
 } //end namespace OPENSUBDIV_VERSION
 } //end namespace OpenSubdiv
+
+#endif
