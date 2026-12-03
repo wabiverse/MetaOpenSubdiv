@@ -64,14 +64,12 @@ let package = Package(
     ),
   ],
   dependencies: [
-    .package(url: "https://github.com/wabiverse/MetaTBB.git", from: "1.1.0"),
     .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.1"),
   ],
   targets: [
     .target(
       name: "OpenSubdiv",
       dependencies: [
-        .product(name: "MetaTBB", package: "MetaTBB"),
         .product(name: tbbLibrary, package: "MetaOneTBB"),
       ],
       exclude: osdExclude,

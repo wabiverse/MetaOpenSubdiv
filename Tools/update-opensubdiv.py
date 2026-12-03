@@ -34,6 +34,8 @@ KERNEL = (".glsl", ".metal", ".hlsl")
 PATCHES = [
   ("TARGET_OS_IOS || TARGET_OS_TV", "TARGET_OS_IPHONE"),
   ("MTLResourceOptionCPUCacheModeDefault", "MTLResourceCPUCacheModeDefaultCache"),
+  # where MetaOneTBB keeps its headers on every platform
+  ("#include <tbb/", "#include <OneTBB/tbb/"),
 ]
 
 # umbrella sections only some platforms can compile

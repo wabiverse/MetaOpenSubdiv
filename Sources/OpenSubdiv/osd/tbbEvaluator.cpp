@@ -26,10 +26,10 @@
 #include <opensubdiv/osd/tbbKernel.h>
 
 // Get TBB version from tbb/parallel_for used by osd/tbbKernel
-#include <tbb/parallel_for.h>
+#include <OneTBB/tbb/parallel_for.h>
 #if defined(TBB_INTERFACE_VERSION_MAJOR) && (TBB_INTERFACE_VERSION_MAJOR < 12)
 // This is deprecated functionality.
-#include <tbb/task_scheduler_init.h>
+#include <OneTBB/tbb/task_scheduler_init.h>
 #endif
 
 namespace OpenSubdiv {
