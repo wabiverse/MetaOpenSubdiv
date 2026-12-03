@@ -1,6 +1,13 @@
 // swift-tools-version: 5.10
 import PackageDescription
 
+// a library that exports nothing can not be a dll, so windows links it into whatever uses it
+#if os(Windows)
+  let libraryType: Product.Library.LibraryType? = nil
+#else
+  let libraryType: Product.Library.LibraryType? = .dynamic
+#endif
+
 // onetbb's library name, libtbb.12.dylib on apple platforms, tbb12.dll on windows, libtbb.so elsewhere
 #if os(Windows)
   let tbbLibrary = "tbb12"
@@ -59,12 +66,12 @@ let package = Package(
   products: [
     .library(
       name: "OpenSubdiv",
-      type: .dynamic,
+      type: libraryType,
       targets: ["OpenSubdiv"]
     ),
   ],
   dependencies: [
-    .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.1"),
+    .package(url: "https://github.com/wabiverse/MetaOneTBB.git", from: "2.0.2"),
   ],
   targets: [
     .target(
@@ -82,6 +89,7 @@ let package = Package(
         .define("OPENSUBDIV_HAS_TBB"),
         .define("OPENSUBDIV_HAS_METAL", .when(platforms: [.macOS, .iOS, .visionOS, .tvOS, .watchOS])),
         .define("_USE_MATH_DEFINES", .when(platforms: [.windows])),
+        .define("NOMINMAX", .when(platforms: [.windows])),
         .define("_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH", .when(platforms: [.windows])),
         .define("_ALLOW_KEYWORD_MACROS", to: "1", .when(platforms: [.windows])),
         .define("static_assert(_conditional, ...)", to: "", .when(platforms: [.windows])),
